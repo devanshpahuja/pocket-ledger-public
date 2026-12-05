@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Pocket Ledger | Product Demo</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing:border-box; }
+    html,body { width:1920px; height:1080px; margin:0; overflow:hidden; background:#112e23; }
+    #film { position:relative; width:1920px; height:1080px; overflow:hidden; color:#f5f3e9; font-family:"Segoe UI",Arial,sans-serif; }
+    .shot { position:absolute; inset:0; background:radial-gradient(ellipse at 75% 20%,#224838 0%,#153527 50%,#10291f 100%); }
+    .shot.paper { background:#eeeade; color:#162c21; }
+    .shot.final { background:radial-gradient(ellipse at 76% 44%,#243b2e,#0c1b14 68%); }
+    .signature { position:absolute; top:62px; left:83px; display:flex; gap:12px; align-items:center; color:#eaf3e4; font-size:26px; font-weight:750; }
+    .signature-mark { display:grid; place-items:center; width:41px; height:41px; border-radius:11px; background:#c4eb8f; color:#173729; }
+    .signature svg { width:24px; height:24px; }
+    .paper .signature { color:#173729; }
+    .copy { position:absolute; top:265px; left:83px; width:473px; }
+    .label { margin:0 0 24px; color:#bbdf9d; font-size:18px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+    .paper .label { color:#426445; }
+    h1,h2 { margin:0; font-family:Georgia,serif; font-size:76px; line-height:1; letter-spacing:-.065em; font-weight:700; }
+    h2 { font-size:70px; }
+    .description { font-size:29px; line-height:1.37; max-width:430px; margin:25px 0 0; color:#c9dfcf; }
+    .paper .description { color:#436052; }
+    .example { display:inline-block; margin:30px 0 0; padding:9px 13px; border:1px solid #597861; border-radius:8px; font-size:22px; font-weight:650; color:#d9efbb; }
+    .paper .example { color:#244c29; border-color:#aebba2; background:#e7ead9; }
+    .frame { position:absolute; top:115px; right:80px; width:1240px; height:849px; border:1px solid #6a8973; border-radius:22px; overflow:hidden; background:#152b20; box-shadow:0 30px 70px #0004; }
+    .paper .frame { border-color:#a6b1a2; box-shadow:0 24px 62px #243c2730; }
+    .chrome { height:38px; display:flex; align-items:center; gap:7px; padding-inline:16px; background:#1f3c2e; }
+    .chrome b { width:7px; height:7px; border-radius:50%; background:#83a889; }
+    .chrome span { color:#bed4c5; font-size:13px; margin-left:8px; }
+    .glass { height:calc(100% - 38px); overflow:hidden; position:relative; }
+    .glass img { display:block; width:100%; height:auto; }
+    .frame.focus .glass img { width:117%; }
+    .frame.focus .glass { display:flex; justify-content:center; }
+    .footer { position:absolute; left:84px; right:81px; bottom:52px; display:flex; align-items:center; justify-content:space-between; color:#bcd1bf; font-size:19px; }
+    .paper .footer { color:#476653; }
+    .footer span:last-child { font-variant-numeric:tabular-nums; }
+    .progress { position:absolute; bottom:27px; left:84px; right:81px; height:3px; background:#78a88a4a; border-radius:3px; }
+    .progress i { display:block; width:100%; height:100%; background:#b8db8c; transform-origin:left; }
+    .paper .progress i { background:#3d7048; }
+  </style>
+</head>
+<body>
+<div id="film" data-composition-id="pocket-ledger-demo" data-start="0" data-duration="38" data-width="1920" data-height="1080" data-fps="30">
+  <section id="overview" class="clip shot" data-start="0" data-duration="5.5" data-track-index="1">
+    <div class="copy"><p class="label">Product walkthrough</p><h1>What did this cycle cost me?</h1>
+      <p class="description">See your personal spending, bank movement and what people owe you.</p>
+      <p class="example">25th–24th spending cycle</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/overview.png" alt="Pocket Ledger overview with net spending and separate bank totals"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>01 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="import" class="clip shot paper" data-start="5.5" data-duration="5.5" data-track-index="1">
+    <div class="copy"><p class="label">Import</p><h2>Start with a statement.</h2>
+      <p class="description">Choose an account, add a bank CSV and confirm what positive and negative amounts mean.</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/import.png" alt="Statement upload with debit and credit direction mapping"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>02 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="preview" class="clip shot paper" data-start="11" data-duration="5" data-track-index="1">
+    <div class="copy"><p class="label">Preview</p><h2>Check the money moving.</h2>
+      <p class="description">See the debit and credit totals before saving the import.</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/preview.png" alt="Import preview showing ₹900.01 debit and ₹35,000 credit"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>03 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="review" class="clip shot" data-start="16" data-duration="5" data-track-index="1">
+    <div class="copy"><p class="label">Review</p><h2>See what needs a decision.</h2>
+      <p class="description">Spot missing categories and low-confidence reads. Open an entry to check the details.</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/review.png" alt="Review inbox showing category and confidence tags"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>04 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="categories" class="clip shot paper" data-start="21" data-duration="5.5" data-track-index="1">
+    <div class="copy"><p class="label">Category split</p><h2>One bill. Three categories.</h2>
+      <p class="description">Enter the first amount. Pocket Ledger divides the remainder across the other categories.</p>
+      <p class="example">₹400 + ₹250.01 + ₹250</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/categories.png" alt="A purchase split across Groceries, Food and drinks, and Shopping"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>05 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="split" class="clip shot paper" data-start="26.5" data-duration="5.5" data-track-index="1">
+    <div class="copy"><p class="label">Shared expense</p><h2>Keep your share clear.</h2>
+      <p class="description">Record what a friend owes so only your share counts as personal spending.</p>
+      <p class="example">Alex owes ₹150</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/split.png" alt="The split editor shows Alex owes ₹150 in the Groceries category"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>06 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <section id="analytics" class="clip shot final" data-start="32" data-duration="6" data-track-index="1">
+    <div class="copy"><p class="label">Analytics</p><h2>See the cycle in context.</h2>
+      <p class="description">Compare your spending pace and see the breakdown by account and category.</p>
+      <p class="example">Pocket Ledger · Local-first</p></div>
+    <div class="frame"><div class="chrome"></div><div class="glass"><img src="assets/analytics.png" alt="Dark-mode Analytics with current cycle pace, comparison and spending by account"></div></div>
+    <div class="footer"><span>Synthetic demo data</span><span>07 / 07</span></div><div class="progress"><i></i></div>
+  </section>
+  <audio id="score" class="clip" src="assets/score.wav" data-start="0" data-duration="38" data-track-index="2" data-volume="0.5"></audio>
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const timeline = gsap.timeline({paused:true});
+  const mark = '<span class="signature-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11.5A2.5 2.5 0 0 1 19 6v14H7a3 3 0 0 1-2-5.2V3.5Zm0 12A3 3 0 0 1 7 15h12M9 7.5h6m-6 3.5h4"/></svg></span>Pocket Ledger';
+  for (const shot of document.querySelectorAll(".shot")) {
+    const start = Number(shot.dataset.start);
+    const duration = Number(shot.dataset.duration);
+    shot.insertAdjacentHTML("afterbegin", '<div class="signature">'+mark+'</div>');
+    shot.querySelector(".chrome").innerHTML = "<b></b><b></b><b></b><span>Pocket Ledger</span>";
+    timeline.fromTo(shot.querySelectorAll(".copy > *"), {opacity:0,y:13}, {opacity:1,y:0,duration:.34,stagger:.065,ease:"power3.out"},start);
+    timeline.fromTo(shot.querySelector(".frame"), {opacity:.25,x:13,scale:.99}, {opacity:1,x:0,scale:1,duration:.48,ease:"power3.out"},start);
+    timeline.fromTo(shot.querySelector(".progress i"), {scaleX:start/38}, {scaleX:(start+duration)/38,duration,ease:"none"},start);
+  }
+  window.__timelines["pocket-ledger-demo"] = timeline;
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "tag": "Tag", "basket": "Groceries", "dining": "Dining", "coffee": "Coffee",
+  "shopping": "Shopping bag", "transport": "Car", "fuel": "Fuel", "bolt": "Utilities",
+  "repeat": "Subscription", "health": "Health", "heart": "Heart", "play": "Entertainment",
+  "music": "Music", "overview": "Home", "travel": "Luggage", "plane": "Flight",
+  "book": "Education", "fitness": "Fitness", "phone": "Phone", "paw": "Pets",
+  "tools": "Repairs", "investments": "Investments", "reward": "Gift", "payment-card": "Card",
+  "bank": "Bank", "wallet": "Wallet", "inflow": "Money in", "balances": "Transfer"
+}

@@ -1,0 +1,40 @@
+# Local data and exports
+/data/
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.csv
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+/.openai/
+/.codex/
+/.aws/
+
+# Build outputs and local tooling
+/dist/
+node_modules/
+/.ocr-models/
+/.ocr-tools/
+/.ocr-venv/
+__pycache__/
+*.pyc
+*.log
+
+# Release and demo renders
+/Pocket-Ledger-*.zip
+/demo/.hyperframes/
+/demo/Pocket-Ledger-Demo.mp4
+/demo/assets/score.wav
+
+# OS metadata
+.DS_Store
+Thumbs.db

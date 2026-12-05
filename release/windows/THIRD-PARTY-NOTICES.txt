@@ -1,0 +1,12 @@
+Node.js v24.23.0 for Windows x64
+https://nodejs.org/en/download/archive/v24.23.0
+License and third-party notices: runtime/Node-LICENSE.txt
+
+Rive Canvas runtime
+MIT license: dist/assets/RiveRuntime-LICENSE.txt
+
+Credit Card Icon Animation by mkagenius
+Source: https://rive.app/marketplace/4051-8404-credit-card-icon-animation/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+The original animation asset is included and displayed in Pocket Ledger.

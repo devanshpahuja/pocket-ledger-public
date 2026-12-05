@@ -1,0 +1,39 @@
+POCKET LEDGER
+Created by ashvend with love
+
+GET STARTED ON 64-BIT WINDOWS (x64)
+
+1. Extract the entire ZIP to a folder you can write to, such as Documents.
+2. Open the Pocket Ledger folder and double-click start-local.cmd.
+3. Open http://127.0.0.1:4173 in your browser once the server is ready.
+4. Add a payment method in Settings, then import a statement or add an entry.
+
+The ZIP includes Node.js. You do not need to install Node, run npm, or build
+the app. Keep the command window open while using the app. Press Ctrl+C to
+stop it. The local app opens only on the computer running it.
+
+If port 4173 is already in use, close the other Pocket Ledger window first.
+To run on a different port from PowerShell in the extracted folder, use:
+
+    $env:POCKET_LEDGER_PORT = '4174'
+    .\start-local.cmd
+
+YOUR DATA
+
+The first launch creates an empty ledger under data\pocket-ledger.sqlite in
+this folder. Your ledger is separate from the app files. Before replacing or
+moving the app, close it and back up the data folder somewhere protected.
+The database itself is not encrypted by the app.
+
+Share the original ZIP. If you zip up your own extracted installation after
+using it, you may accidentally include your personal ledger.
+
+IMPORTS
+
+CSV import and manual entry work locally. Credit-card screenshot extraction
+uses Windows OCR by default and needs English (United States) text
+recognition installed on the device. If OCR is unavailable, you can still
+enter transactions manually. PaddleOCR is optional and is not bundled.
+
+Privacy Policy and Terms of Service are linked at the bottom of the app.
+The included third-party notices credit the runtime and animation.

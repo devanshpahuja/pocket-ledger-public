@@ -1,0 +1,1 @@
+ALTER TABLE merchants ADD COLUMN categories TEXT NOT NULL DEFAULT '[]';

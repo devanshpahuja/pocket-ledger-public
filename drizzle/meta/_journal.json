@@ -1,0 +1,21 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    { "idx": 0, "version": "7", "when": 1796439600000, "tag": "0000_initial", "breakpoints": true },
+    { "idx": 1, "version": "7", "when": 1796439600001, "tag": "0001_ledger_details", "breakpoints": true },
+    { "idx": 2, "version": "7", "when": 1796439600002, "tag": "0002_cycles_and_account_balances", "breakpoints": true },
+    { "idx": 3, "version": "7", "when": 1796439600003, "tag": "0003_merchant_tags", "breakpoints": true },
+    { "idx": 4, "version": "7", "when": 1796439600004, "tag": "0004_merchant_mapping", "breakpoints": true },
+    { "idx": 5, "version": "7", "when": 1796439600005, "tag": "0005_explicit_cycle_dates", "breakpoints": true },
+    { "idx": 6, "version": "7", "when": 1796439600006, "tag": "0006_transaction_details", "breakpoints": true },
+    { "idx": 7, "version": "7", "when": 1796439600007, "tag": "0007_merchant_similarity", "breakpoints": true },
+    { "idx": 8, "version": "7", "when": 1796439600008, "tag": "0008_merchant_categories", "breakpoints": true },
+    { "idx": 9, "version": "7", "when": 1796439600009, "tag": "0009_ocr_amount_corrections", "breakpoints": true },
+    { "idx": 10, "version": "7", "when": 1796439600010, "tag": "0010_transaction_trash", "breakpoints": true },
+    { "idx": 11, "version": "7", "when": 1796439600011, "tag": "0011_analytics_colors", "breakpoints": true },
+    { "idx": 12, "version": "7", "when": 1796439600012, "tag": "0012_outstanding_actions", "breakpoints": true },
+    { "idx": 13, "version": "7", "when": 1796439600013, "tag": "0013_payment_import_identity", "breakpoints": true },
+    { "idx": 14, "version": "7", "when": 1796439600014, "tag": "0014_category_icons", "breakpoints": true }
+  ]
+}

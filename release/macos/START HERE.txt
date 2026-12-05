@@ -1,0 +1,38 @@
+POCKET LEDGER
+Created by ashvend with love
+
+GET STARTED ON MACOS
+
+Requires macOS 13.5 or newer on Apple silicon or Intel.
+
+1. Double-click the ZIP to extract the entire Pocket Ledger folder.
+2. Move the folder somewhere writable, such as Documents.
+3. Double-click start-local.command in that folder.
+4. When the server is ready, open http://127.0.0.1:4173 in your browser.
+5. Add a payment method in Settings and import a CSV or add an entry.
+
+The ZIP includes a Node.js runtime for both Mac architectures. No Node.js
+installation, npm, or build step is required. Keep the Terminal window open
+while using Pocket Ledger and press Control+C to stop it.
+
+If Finder doesn't launch the command file, open Terminal, change into the
+extracted Pocket Ledger folder and run:
+
+    /bin/bash ./start-local.command
+
+If port 4173 is busy, stop the other server or use a different port:
+
+    POCKET_LEDGER_PORT=4174 /bin/bash ./start-local.command
+
+YOUR DATA
+
+The first launch creates data/pocket-ledger.sqlite in the extracted folder.
+The database is not encrypted by the app. Close Pocket Ledger before backing
+up the data folder and keep backups somewhere protected. Share the original
+ZIP so you don't include your own ledger by accident.
+
+IMPORTS
+
+CSV import and manual entry run locally. The Mac ZIP does not include an OCR
+engine. Screenshot extraction requires a separately configured local
+PaddleOCR environment. Review any extracted amounts against the statement.

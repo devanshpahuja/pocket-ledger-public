@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123c34"><meta name="description" content="Private personal finance statement tracker"><title>Pocket Ledger</title>
+<script>
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const key = "pocket-ledger-theme";
+  function apply(preference) {
+    root.dataset.themePreference = ["light","dark"].includes(preference) ? preference : "system";
+    root.dataset.theme = root.dataset.themePreference === "system"
+      ? (system.matches ? "dark" : "light") : root.dataset.themePreference;
+    document.querySelector('meta[name="theme-color"]').content = root.dataset.theme === "dark" ? "#101914" : "#123c34";
+    const picker = document.getElementById("ledger-theme");
+    if (picker) picker.value = root.dataset.themePreference;
+  }
+  function load() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  apply(load());
+  system.addEventListener("change", () => apply(root.dataset.themePreference));
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) apply(load());
+  });
+  window.setLedgerTheme = preference => {
+    apply(preference);
+    try { localStorage.setItem(key, root.dataset.themePreference); } catch {}
+  };
+})();
+</script>
+<link rel="stylesheet" href="/style.css"></head><body>
+<div id="root">
+  <main class="ledger-loading" data-ledger-loading>
+    <section class="loading-card" aria-labelledby="loading-title">
+      <div class="loading-book" aria-hidden="true">
+        <div class="loading-halo"></div>
+        <div class="loading-book-cover"></div>
+        <div class="loading-book-page">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="loading-book-check"><span></span></div>
+      </div>
+      <h1 id="loading-title">Pocket Ledger</h1>
+      <p role="status">Opening your ledger…</p>
+      <div class="loading-track" aria-hidden="true"><span></span></div>
+      <noscript><p>Enable JavaScript and reload to open Pocket Ledger.</p></noscript>
+    </section>
+  </main>
+</div>
+<template id="ledger-footer">__LEDGER_FOOTER__</template>
+<script src="/app.js" defer></script></body></html>
